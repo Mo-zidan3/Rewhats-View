@@ -1,0 +1,58 @@
+/* ============================================================
+   Responsive + touch accessibility
+   ------------------------------------------------------------
+   Every interactive control keeps at least a 44×44 CSS-pixel
+   touch target at every width (tablets and hybrid laptops
+   included), not only on narrow phone breakpoints.
+   ============================================================ */
+.icon-btn { width: 44px; height: 44px; }
+.icon-btn svg { width: 22px; height: 22px; }
+.chat-header .actions { gap: 0; }
+.menu { max-width: calc(100vw - 16px); }
+.menu-item { min-height: 44px; padding: 10px 18px; }
+.search-row .icon-btn { width: 44px; height: 44px; }
+.search-input-wrap { height: 44px; min-width: 0; }
+#searchInput { font-size: 16px; }
+#searchClear { width: 44px; height: 44px; }
+#searchClear svg { width: 18px; height: 18px; }
+.search-nav .icon-btn { width: 44px; height: 44px; }
+.search-status { height: 48px; }
+.btn { min-height: 44px; }
+.picker-card label { min-height: 48px; }
+.picker-card .name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.picker-card .count { flex: 0 0 auto; }
+#scrollBottom { width: 44px; height: 44px; }
+#lightbox .lb-close { width: 44px; height: 44px; }
+#jumpPop { width: min(250px, calc(100vw - 16px)); }
+#jumpPop input[type=date] { min-height: 44px; font-size: 16px; }
+.landing-card details summary { min-height: 44px; }
+
+@media (max-width: 768px), (pointer: coarse) {
+  .chat-inner { padding: 10px 12px 20px; }
+  .row .bubble { max-width: 86%; }
+  .chat-header { padding: 0 8px; gap: 8px; }
+  .chat-header .chat-meta h1 { font-size: 15px; }
+  .chat-header .chat-meta p { display: none; }
+  #jumpPop { right: 8px; }
+  .media-box, .media-box img, .media-box video { max-width: min(70vw, 336px); }
+  #printBar .info { max-width: 100%; }
+
+  #landing { padding: 12px; align-items: flex-start; }
+  .landing-card { padding: 24px 18px 20px; }
+  .brand-badge { width: 44px; height: 44px; }
+  .landing-card h1 { font-size: 21px; }
+  .drop { padding: 28px 14px; }
+
+  #picker, #txtPicker { padding: 12px; align-items: flex-start; }
+  .picker-card { padding: 22px 16px 18px; }
+  .picker-actions { flex-wrap: wrap; }
+
+  #searchPanel { padding: 8px 10px 0; }
+  .search-row { gap: 6px; }
+  .search-nav .pos { min-width: 52px; }
+
+  .doc-chip, .audio-chip { max-width: 100%; }
+  .doc-chip .doc-name { max-width: 100%; }
+  .menu { min-width: min(240px, calc(100vw - 16px)); }
+  .redact-banner { font-size: 11px; padding: 7px 12px; }
+}

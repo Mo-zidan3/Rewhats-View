@@ -1,0 +1,126 @@
+/* ============================================================
+   Landing
+   ============================================================ */
+#landing {
+  height: 100dvh; overflow: auto;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.landing-card {
+  width: 100%; max-width: 620px;
+  background: var(--bg-panel);
+  border-radius: 14px;
+  box-shadow: 0 6px 32px rgba(11, 20, 26, 0.18);
+  padding: 36px 34px 28px;
+}
+.brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.brand-badge {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+}
+.brand-badge svg { width: 30px; height: 30px; fill: none; stroke: #fff; }
+.landing-card h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--text); }
+.landing-card h1 small { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-secondary); margin-top: 3px; }
+.landing-card .lede { color: var(--text-secondary); font-size: 14px; margin: 12px 0 22px; line-height: 1.55; }
+.drop {
+  display: block; border: 2px dashed #25d366; border-radius: 12px;
+  padding: 44px 24px; text-align: center; cursor: pointer;
+  background: rgba(37, 211, 102, 0.05);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.drop:hover, .drop.drag-over { background: rgba(37, 211, 102, 0.12); border-color: #128c7e; }
+.drop input[type=file] { display: none; }
+.drop .d-icon { margin-bottom: 10px; }
+.drop .d-icon svg { width: 44px; height: 44px; fill: #25d366; }
+.drop .primary { font-size: 16.5px; font-weight: 600; color: var(--text); }
+.drop .secondary { margin-top: 5px; font-size: 13px; color: var(--text-secondary); }
+.privacy-note {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 16px; padding: 10px 12px; border-radius: 8px;
+  background: rgba(0, 168, 132, 0.08);
+  font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;
+}
+.privacy-note svg { width: 15px; height: 15px; fill: var(--ok); flex: 0 0 auto; margin-top: 2px; }
+.status { margin-top: 16px; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; display: none; line-height: 1.5; }
+.status.info    { display: block; background: rgba(2, 126, 181, 0.1); color: #027eb5; }
+.status.error   { display: block; background: rgba(234, 0, 56, 0.08); color: var(--danger); }
+.status.success { display: block; background: rgba(0, 168, 132, 0.1); color: var(--ok); }
+html[data-theme="dark"] .status.info { color: #53bdeb; }
+#chatInner .row { contain: layout style; }
+.progress { margin-top: 12px; background: rgba(11, 20, 26, 0.1); height: 6px; border-radius: 3px; overflow: hidden; display: none; }
+.progress.on { display: block; }
+.progress > div { height: 100%; background: #25d366; width: 0; transition: width 0.15s; border-radius: 3px; }
+.landing-card details { margin-top: 18px; font-size: 13px; color: var(--text-secondary); }
+.landing-card details summary {
+  cursor: pointer; color: var(--ok); font-weight: 600;
+  list-style: none; display: flex; align-items: center; gap: 8px;
+}
+.landing-card details summary::-webkit-details-marker { display: none; }
+.landing-card details summary::before {
+  content: ''; width: 0; height: 0; flex: 0 0 auto;
+  border-left: 5px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform 0.15s;
+}
+.landing-card details[open] summary::before { transform: rotate(90deg); }
+.landing-card details p { margin: 8px 0; line-height: 1.55; }
+.landing-card details code { background: rgba(11, 20, 26, 0.08); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+/* ============================================================
+   Sender picker
+   ============================================================ */
+#picker, #txtPicker {
+  height: 100dvh; overflow: auto;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.picker-card {
+  width: 100%; max-width: 460px;
+  background: var(--bg-panel); border-radius: 14px;
+  box-shadow: 0 6px 32px rgba(11, 20, 26, 0.18);
+  padding: 30px 30px 24px;
+}
+.picker-card h2 { margin: 0 0 8px; font-size: 20px; color: var(--text); }
+.picker-card > p { color: var(--text-secondary); font-size: 13.5px; margin: 0 0 18px; line-height: 1.55; }
+.picker-card ul { list-style: none; padding: 0; margin: 0 0 20px; }
+.picker-card li { margin-bottom: 8px; }
+.picker-card label {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border-radius: 10px; cursor: pointer; border: 1.5px solid var(--divider);
+  transition: border-color 0.12s, background 0.12s;
+}
+.picker-card label:hover { background: rgba(0, 0, 0, 0.03); }
+html[data-theme="dark"] .picker-card label:hover { background: rgba(255, 255, 255, 0.04); }
+.picker-card label:has(input:checked) { border-color: #25d366; background: rgba(37, 211, 102, 0.08); }
+.sender-dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+.picker-card .name { font-weight: 600; font-size: 15px; }
+.picker-card .count { margin-left: auto; color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+.picker-actions { display: flex; gap: 10px; }
+.txt-choice {
+  display: block; width: 100%; min-height: 44px; text-align: start;
+  padding: 11px 14px; border-radius: 10px; cursor: pointer;
+  border: 1.5px solid var(--divider); background: transparent;
+  color: var(--text); font-size: 14px; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.txt-choice:hover { border-color: #25d366; background: rgba(37, 211, 102, 0.08); }
+.picker-card code { background: rgba(11, 20, 26, 0.08); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.btn {
+  background: #00a884; color: #fff; border: none; padding: 11px 22px;
+  border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14.5px;
+  transition: background 0.12s;
+}
+.btn:hover { background: #06cf9c; }
+.btn.ghost { background: transparent; color: var(--text-secondary); padding: 11px 14px; }
+.btn.ghost:hover { background: rgba(11, 20, 26, 0.06); color: var(--text); }
+html[data-theme="dark"] .btn.ghost:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+
+
+.offline-dl { margin: 14px 0 0; text-align: center; }
+.offline-dl a { color: var(--ok); font-weight: 600; font-size: 13.5px; text-decoration: none; }
+.offline-dl a:hover { text-decoration: underline; }
+.app-foot {
+  margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--divider);
+  font-size: 11.5px; line-height: 1.5; color: var(--text-secondary); text-align: center;
+}
