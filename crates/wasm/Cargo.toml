@@ -1,0 +1,17 @@
+[package]
+name = "rewhatsview-wasm"
+description = "Thin wasm-bindgen layer over rewhatsview-core."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rewhatsview-core = { path = "../core" }
+wasm-bindgen = "0.2.130"

@@ -1,0 +1,26 @@
+{
+  "name": "rewhatsview",
+  "private": true,
+  "description": "Rewhats View — offline chat viewer with a Rust/WebAssembly core in one HTML file",
+  "license": "MIT",
+  "author": "Mo Zidan",
+  "homepage": "https://mo-zidan3.github.io/Rewhats-View/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mo-zidan3/Rewhats-View.git"
+  },
+  "scripts": {
+    "build": "cargo xtask build",
+    "fixtures": "cargo xtask fixtures",
+    "test:e2e": "node tests/e2e/run.cjs",
+    "screenshots": "node tests/e2e/screenshots.cjs",
+    "test:matrix": "playwright test",
+    "perf": "node tests/e2e/perf.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

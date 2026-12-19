@@ -1,0 +1,22 @@
+# Rust / Cargo build output
+/target
+**/*.rs.bk
+
+# Node / Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+*.tsbuildinfo
+
+# Local scratch
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated synthetic fixtures (produced by `cargo xtask fixtures`)
+/fixtures/
+
+# Build output is produced by `cargo xtask build`; CI and the Pages workflow
+# publish it.
+/dist/

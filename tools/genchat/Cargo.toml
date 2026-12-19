@@ -1,0 +1,17 @@
+[package]
+name = "genchat"
+description = "Deterministic synthetic chat export generator for Rewhats View tests and screenshots. Never touches real data."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "genchat"
+path = "src/main.rs"
+
+[dependencies]
+rewhatsview-core = { path = "../../crates/core" }

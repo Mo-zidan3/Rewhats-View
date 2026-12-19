@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Rust + build + E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable + wasm32 target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-bindgen CLI (prebuilt)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+
+      - name: Install Binaryen (wasm-opt) and poppler-utils (pdftotext)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binaryen poppler-utils
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Generate deterministic synthetic fixtures
+        run: cargo xtask fixtures
+
+      - name: Rust tests
+        run: cargo test --workspace
+
+      - name: Build single-file app
+        run: cargo xtask build
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: End-to-end tests (offline Chromium)
+        run: npm run test:e2e
+
+      - name: Cross-browser + mobile matrix
+        run: npm run test:matrix
+
+      - name: Upload built rewhats-view.html
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewhats-view-html
+          path: dist/rewhats-view.html
+          if-no-files-found: error
+
+  msrv:
+    name: MSRV (Rust 1.81)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.81.0
+        uses: dtolnay/rust-toolchain@1.81.0
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Generate deterministic synthetic fixtures
+        run: cargo xtask fixtures
+
+      - name: Workspace tests on MSRV
+        run: cargo test --workspace
+
+      - name: Core + WASM layer compile on MSRV
+        run: cargo check -p rewhatsview-wasm --target wasm32-unknown-unknown --lib
+
+  supply-chain:
+    name: Supply chain (audit + deny)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-audit and cargo-deny (prebuilt)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit,cargo-deny
+
+      - name: cargo audit
+        run: cargo audit
+
+      - name: cargo deny
+        run: cargo deny check

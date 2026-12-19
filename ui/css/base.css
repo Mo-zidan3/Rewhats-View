@@ -1,0 +1,116 @@
+/* ============================================================
+   Rewhats View — familiar messaging layout styling
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+  --bg-app: #d1d7db;
+  --bg-panel: #f0f2f5;
+  --bg-chat: #efeae2;
+  --bg-header: #f0f2f5;
+  --bubble-in: #ffffff;
+  --bubble-out: #d9fdd3;
+  --text: #111b21;
+  --text-secondary: #667781;
+  --icon: #54656f;
+  --icon-active: #111b21;
+  --divider: #e9edef;
+  --chip-date-bg: #ffffff;
+  --chip-date-fg: #54656f;
+  --chip-sys-bg: #ffeecd;
+  --chip-sys-fg: #54656f;
+  --mark: #ffe07d;
+  --mark-current: #ffc03d;
+  --meta-in: #667781;
+  --meta-out: rgba(17, 27, 33, 0.45);
+  --meta-out-tick: #53bdeb;
+  --link: #027eb5;
+  --danger: #ea0038;
+  --ok: #00a884;
+  --shadow-1: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  --shadow-2: 0 1px 3px rgba(11, 20, 26, 0.22);
+  --wallpaper-opacity: 0.08;
+  --scroll-thumb: rgba(11, 20, 26, 0.22);
+}
+html[data-theme="dark"] {
+  --bg-app: #0c1317;
+  --bg-panel: #202c33;
+  --bg-chat: #0b141a;
+  --bg-header: #202c33;
+  --bubble-in: #202c33;
+  --bubble-out: #005c4b;
+  --text: #e9edef;
+  --text-secondary: #8696a0;
+  --icon: #aebac1;
+  --icon-active: #e9edef;
+  --divider: #182229;
+  --chip-date-bg: #182229;
+  --chip-date-fg: #8696a0;
+  --chip-sys-bg: #182229;
+  --chip-sys-fg: #8696a0;
+  --mark: rgba(255, 224, 125, 0.32);
+  --mark-current: rgba(255, 196, 61, 0.65);
+  --meta-in: #8696a0;
+  --meta-out: rgba(233, 237, 239, 0.6);
+  --link: #53bdeb;
+  --shadow-1: 0 1px 0.5px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --wallpaper-opacity: 0.045;
+  --scroll-thumb: rgba(134, 150, 160, 0.3);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--bg-app);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
+  color: var(--text);
+  overflow: hidden;
+}
+button { font-family: inherit; }
+.hidden { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+
+/* ============================================================
+   Modal dialogs (identity settings, About)
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(11, 20, 26, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; overflow-y: auto;
+}
+.modal-card, .about-card {
+  width: 100%; max-width: 520px;
+  background: var(--bg-panel); color: var(--text);
+  border-radius: 14px; padding: 24px 24px 20px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+  max-height: calc(100dvh - 36px); overflow-y: auto;
+}
+.modal-card h2, .about-card h2 { margin: 0 0 8px; font-size: 20px; }
+.modal-card h3 { margin: 18px 0 8px; font-size: 14px; }
+.modal-hint, .about-card p { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; cursor: pointer; }
+.check-row input { width: 18px; height: 18px; accent-color: #00a884; flex: 0 0 auto; }
+.field-row { display: block; margin: 12px 0 4px; font-size: 13px; color: var(--text-secondary); }
+.field-row span { display: block; margin-bottom: 6px; }
+.field-row input {
+  width: 100%; padding: 10px 12px; font-size: 14px; border-radius: 8px;
+  border: 1.5px solid var(--divider); background: var(--bg-chat); color: var(--text); outline: none;
+}
+.field-row input:focus { border-color: #00a884; }
+.alias-list { display: grid; gap: 8px; margin-bottom: 18px; max-height: 240px; overflow-y: auto; }
+.alias-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.alias-who { flex: 0 0 auto; min-width: 74px; color: var(--text-secondary); font-weight: 600; }
+.alias-row input {
+  flex: 1 1 auto; min-width: 0; padding: 8px 10px; font-size: 13.5px;
+  border-radius: 8px; border: 1.5px solid var(--divider); background: var(--bg-chat); color: var(--text); outline: none;
+}
+.alias-row input:focus { border-color: #00a884; }
+.about-card .about-line { color: var(--text); font-weight: 600; }
+.about-card .about-privacy { font-size: 12.5px; }
+.about-card .btn { margin-top: 6px; }

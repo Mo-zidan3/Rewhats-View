@@ -1,0 +1,105 @@
+/* ============================================================
+   4-up print view
+   ============================================================ */
+#printView { display: none; background: #808080; padding: 20px 0; overflow-y: auto; height: 100dvh; }
+body.print-mode #chat { display: none !important; }
+body.print-mode #printView { display: block; }
+/* paper is always light — force the light palette while packing/printing */
+body.print-mode {
+  --bubble-in: #ffffff;
+  --bubble-out: #d9fdd3;
+  --chip-sys-bg: #ffeecd;
+  --chip-sys-fg: #54656f;
+  --meta-in: #667781;
+  --meta-out: rgba(17, 27, 33, 0.5);
+  --text: #111b21;
+  --text-secondary: #667781;
+  --divider: #e9edef;
+  color-scheme: light;
+}
+
+.sheet {
+  background: white; width: 210mm; height: 297mm; margin: 10px auto;
+  padding: 6mm; display: grid;
+  grid-template-columns: 1fr 1fr; grid-template-rows: 7mm 1fr 1fr 5mm;
+  grid-auto-flow: row; gap: 3mm 3mm;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); position: relative;
+  color: #111b21;
+}
+.sheet-header {
+  grid-column: 1 / span 2; grid-row: 1;
+  font-size: 9pt; font-weight: 700; color: #111b21; line-height: 1.2;
+  border-bottom: 0.4mm solid #d0d7de; padding-bottom: 1.5mm;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sheet-footer {
+  grid-column: 1 / span 2; grid-row: 4; text-align: right;
+  font-size: 7pt; color: #999; line-height: 1; padding-top: 1mm;
+}
+.quad {
+  background: #e5ddd5; border-radius: 4px; padding: 6mm 3mm 5mm 3mm;
+  overflow: hidden; font-size: 8pt; line-height: 1.28; position: relative;
+}
+.quad::before {
+  content: attr(data-quad-label); position: absolute; top: 1.5mm; left: 2mm;
+  font-size: 7pt; font-weight: 700; color: #667781; letter-spacing: 0.02em;
+}
+.quad > .row { margin-bottom: 2px; }
+.quad > .row .bubble { max-width: 92%; padding: 3px 6px 4px 6px; box-shadow: 0 1px 0.5px rgba(11,20,26,0.13); }
+.quad > .row .bubble { background: #fff; }
+.quad > .row.own .bubble { background: #d9fdd3; }
+.quad > .row .msg-text { font-size: 8pt; line-height: 1.32; color: #111b21; }
+.quad > .row .sender-name { font-size: 7pt; font-weight: 600; margin-bottom: 1px; }
+.quad > .row .meta { font-size: 6.5pt; margin-top: 2px; }
+.quad > .day-divider { margin: 3px 0; }
+.quad > .day-divider span { background: #e1f2ff; font-size: 6.5pt; color: #54656f; box-shadow: none; }
+.quad > .row.sys .sys-chip, .quad > .row.call .call-chip { font-size: 7pt; }
+.quad .media-box, .quad .media-box img { max-width: 42mm; max-height: 32mm; }
+.quad .media-box img { min-width: 24mm; min-height: 14mm; object-fit: contain; }
+.quad .media-box video, .quad audio { display: none !important; }
+.quad .media-omitted, .quad .doc-chip, .quad .audio-chip { font-size: 7pt; padding: 4px 6px; max-width: 42mm; }
+.quad .media-skeleton { min-height: 18mm; min-width: 30mm; max-width: 40mm; }
+.quad .msg-text.big-emoji { font-size: 13pt; }
+.sheet-blank .quad { background: repeating-linear-gradient(45deg, #f7f7f7 0 6px, #ececec 6px 12px); opacity: 0.6; }
+.sheet-blank .quad::before { content: ''; }
+
+body.hide-images .media-box,
+body.hide-images .media-skeleton,
+body.hide-images .media-omitted { display: none !important; }
+
+/* Print info bar */
+#printBar {
+  position: sticky; top: 0; z-index: 50;
+  background: #00a884; color: #fff;
+  display: flex; gap: 8px; align-items: center;
+  padding: 8px 16px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); flex-wrap: wrap;
+}
+#printBar button {
+  background: rgba(255, 255, 255, 0.92); color: #006e56; border: none;
+  padding: 7px 14px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 13px;
+}
+#printBar button:hover { background: #fff; }
+#printBar .info { margin-left: auto; font-size: 12.5px; opacity: 0.95; max-width: 55%; text-align: right; }
+#printBar .progress { flex-basis: 100%; background: rgba(255, 255, 255, 0.3); }
+#printBar .progress > div { background: #fff; }
+
+@media print {
+  #printBar { display: none !important; }
+  body { background: #fff !important; }
+  body:not(.print-mode) #printView { display: none !important; }
+  @page { size: A4 portrait; margin: 6mm; }
+  #printView { background: #fff !important; padding: 0 !important; display: block !important; height: auto !important; overflow: visible !important; }
+  .sheet {
+    width: auto !important; height: calc(297mm - 12mm) !important;
+    margin: 0 !important; padding: 0 0 4mm 0 !important;
+    box-shadow: none !important; page-break-after: always; break-after: page;
+    gap: 2.5mm 2.5mm !important; grid-template-rows: 7mm 1fr 1fr 5mm !important;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .sheet-blank .quad { visibility: hidden; }
+  .sheet-blank .sheet-footer { display: none !important; }
+  .quad { background: #fff !important; border: 1px solid #ddd; padding: 5.5mm 2.5mm 2.5mm 2.5mm !important; }
+  .redacted, .redacted * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .quad .media-box img { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
